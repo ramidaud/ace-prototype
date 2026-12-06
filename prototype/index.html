@@ -70,6 +70,7 @@ main{min-width:0}
 .fl-tabs{display:flex;gap:34px;border-bottom:1px solid #4a4a53;flex-wrap:wrap}
 .fl-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 12px;font-size:17px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
 .fl-tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--text)}
+.fl-tabs button[data-off]{opacity:.6}
 .fl-tabs .new{font:700 10px var(--sans);letter-spacing:.06em;background:var(--gold);color:#1b180d;border-radius:4px;padding:2px 6px}
 .tabs{display:flex;gap:6px;padding:14px 28px 0;flex-wrap:wrap}
 .tabs button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);cursor:pointer}
@@ -163,6 +164,8 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.025em;margi
 .ring svg{flex:none}
 .ring b{display:block;font-size:20px}
 .ring span{color:var(--muted);font-size:14px}
+.tlink{display:block;margin-top:6px;padding:0;background:none;border:0;color:var(--text);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tlink:hover{color:var(--gold)}
 .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .big small{font-size:17px;font-weight:500;color:var(--text);margin-left:4px;letter-spacing:0}
 .tile p{margin:6px 0 0;color:var(--muted);font-size:14px}
@@ -421,9 +424,9 @@ body.testing .app{grid-template-columns:1fr}
         <div class="fl-tabs" role="tablist" aria-label="Student Dashboard">
           <button role="tab" data-fl="p-home" aria-selected="true" id="fl-home">Dashboard</button>
           <button role="tab" data-fl="p-ace" aria-selected="false" id="fl-ace">ACE <span class="new">NEW</span></button>
-          <button role="tab" data-fl="none" aria-selected="false" tabindex="-1">Finances ▾</button>
-          <button role="tab" data-fl="none" aria-selected="false" tabindex="-1">Resources ▾</button>
-          <button role="tab" data-fl="none" aria-selected="false" tabindex="-1">Career Exploration &amp; Development</button>
+          <button role="tab" data-fl="none" data-off="Finances" aria-selected="false">Finances ▾</button>
+          <button role="tab" data-fl="none" data-off="Resources" aria-selected="false">Resources ▾</button>
+          <button role="tab" data-fl="none" data-off="Career Exploration &amp; Development" aria-selected="false">Career Exploration &amp; Development</button>
         </div>
       </div>
 
@@ -454,8 +457,8 @@ body.testing .app{grid-template-columns:1fr}
         <h1 id="headline">Loading your day…</h1>
         <div class="pills">
           <span class="pill mono" id="syncPill"><span class="dot"></span><span id="syncText">connecting…</span></span>
-          <span class="pill mono fb" id="aiPill" aria-live="polite"><span class="dot"></span><span id="aiText">brief: loading</span></span>
-          <button class="btn" id="regen" type="button">Regenerate brief</button>
+          <span class="pill mono fb" id="aiPill" aria-live="polite"><span class="dot"></span><span id="aiText">priorities: loading</span></span>
+          <button class="btn" id="regen" type="button" title="ACE re-checks your systems and rebuilds the three priorities below">Refresh my priorities</button>
         </div>
       </div>
       <div id="holdBox"></div>
@@ -719,8 +722,8 @@ function renderBrief(loading) {
     loading ? "Checking your 5 systems…" : worry ? `Heads up, ${st0.first_name}!` : `Morning, ${st0 ? st0.first_name : ""}!`);
   const pill = document.getElementById("aiPill");
   pill.className = "pill mono " + (state.engine === "scripted" ? "fb" : "ai") + (loading ? " busy" : "");
-  document.getElementById("aiText").textContent = loading ? "AI brief: generating…" :
-    state.engine === "scripted" ? "brief: stored copy" : "AI brief · live";
+  document.getElementById("aiText").textContent = loading ? "building your priorities…" :
+    state.engine === "scripted" ? "priorities: saved copy" : "priorities: live from AI";
 }
 function renderTiles(s) {
   const st = s.student;
@@ -733,9 +736,10 @@ function renderTiles(s) {
       <circle cx="42" cy="42" r="34" fill="none" stroke="#2c3039" stroke-width="9"/>
       <circle cx="42" cy="42" r="34" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 42 42)"/>
       <text x="42" y="48" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="Inter">${pct}%</text></svg>
-    <div><div class="lab">${st.college_credit_plus ? "College credit" : "Graduation"}</div>
-      <b style="color:${trouble ? "var(--orange)" : "var(--text)"}">${st.college_credit_plus ? "Earning college credit" : trouble ? "Needs attention" : "On track"}</b>
-      <span>${st.expected_grad_term ? h(st.expected_grad_term) + " · " : ""}${st.credits_earned} of ${st.credits_required} credits</span></div></div>`;
+    <div><div class="lab">${st.college_credit_plus ? "College credit" : "Graduation progress"}</div>
+      <b style="color:${trouble && !st.college_credit_plus ? "var(--orange)" : "var(--text)"}">${st.college_credit_plus ? "Earning college credit" : trouble ? "See advisor" : `${Math.max(0, st.credits_required - st.credits_earned)} credits to go`}</b>
+      <span>${st.expected_grad_term ? h(st.expected_grad_term) + " · " : ""}${st.credits_earned} of ${st.credits_required} credits</span>
+      ${st.college_credit_plus ? "" : `<button type="button" class="tlink" data-act="Open GPS audit" data-src="your official GPS audit">Open GPS audit ›</button>`}</div></div>`;
   // workload: Mon-Sun of the anchor week, weighted by points
   const t = today(); const mon = new Date(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7));
   const days = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
@@ -1152,7 +1156,7 @@ function renderResults(v) {
 
 /* ===================== ADVISOR VIEW =====================
    An advisor sees only their own advisees, sorted by who needs attention,
-   and a prep sheet before each appointment. Talking points are rule-based
+   and a prep sheet before each appointment. Highlights are rule-based
    (no AI), so advisors can see exactly why each one appears. */
 async function advCall(kind, arg) {
   if (transport !== "mcp") {
@@ -1239,7 +1243,7 @@ async function advPrep(id) {
   P.innerHTML = `<div class="eyebrow">Prep sheet · synthetic student</div>
     <h2 style="font-size:24px;margin:4px 0">${h(st.first_name)} ${h(st.last_name)}</h2>
     <p style="color:var(--muted);margin:0">${h(st.class_level)} · ${h(st.major)}${st.minor ? " · minor " + h(st.minor) : ""} · ${h(st.campus)} · ${st.credits_earned} of ${st.credits_required} credits${st.gpa ? " · GPA " + st.gpa : ""}${st.expected_grad_term ? " · expected " + h(st.expected_grad_term) : ""}</p>
-    <h3 class="psec">Talking points</h3>
+    <h3 class="psec">Highlights</h3>
     <ol class="pts">${pts.map(p => `<li>${h(p)}</li>`).join("") || "<li>Nothing urgent. A good time for longer-term planning.</li>"}</ol>
     <h3 class="psec">What ACE told ${h(st.first_name)} this morning</h3>
     <ul class="list">${brief ? brief.items.map(i => `<li style="display:block"><b>${h(i.title)}</b><br><span style="color:var(--muted);font-size:14px">${h(i.detail)} · ${h(i.source)}</span></li>`).join("") : "<li>No brief</li>"}</ul>
@@ -1247,7 +1251,7 @@ async function advPrep(id) {
       <div><h3 class="psec">Current grades</h3><ul class="list">${s.courses.map(c => `<li><span>${h(c.course)} ${h(c.title)}</span><span style="${c.current_score < 75 ? "color:var(--orange);font-weight:700" : ""}">${Math.round(c.current_score)}%</span></li>`).join("")}</ul></div>
       <div><h3 class="psec">Coming up</h3><ul class="list">${s.upcoming.slice(0, 6).map(u => `<li><span>${h(u.title)} · ${h(u.course)}</span><span>${dueLabel(u)}</span></li>`).join("") || "<li>Nothing due soon</li>"}</ul></div>
     </div>
-    <p class="foot">Talking points come from fixed rules, not AI, so you can see why each one is here. Advisors see only their own advisees. All data on this page is synthetic.</p>`;
+    <p class="foot">Highlights come from fixed rules, not AI, so you can see why each one is here. Advisors see only their own advisees. All data on this page is synthetic.</p>`;
 }
 
 async function init() {
@@ -1272,6 +1276,8 @@ async function init() {
   };
   route(); addEventListener("hashchange", route);
   document.addEventListener("click", e => {
+    const off = e.target.closest("[data-off]");
+    if (off) return toast(`${off.dataset.off} isn't part of this prototype`, "Only the Dashboard and ACE tabs are live here. In FlashLine this tab would work the way it does today.");
     const b = e.target.closest("[data-act]");
     if (b) toast(b.dataset.act, `In the live version this opens ${b.dataset.src.split("+")[0].trim()} with the student's existing login. ACE only links out; the student completes the task in the original system.`);
   });

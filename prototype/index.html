@@ -923,11 +923,17 @@ function renderHomeAce() {
     <ol>${b.items.slice(0, 3).map((it, i) => `<li class="${i ? "" : "first"}"><span class="mono">${String(i + 1).padStart(2, "0")} / ${h(it.label)}</span><b>${h(it.title)}</b><span>From ${h(it.source)}</span></li>`).join("")}</ol>
     <div class="ft">Synced at 6:00 am from Canvas, Banner, Schedule Builder, KSU Navigate and Handshake. ACE only reads; it never changes your records.</div>`;
 }
+// the FlashLine sidebar shows who is signed in: the advisor in Advisor view, the student everywhere else
+function syncWho() {
+  const adv = document.getElementById("t-adv").getAttribute("aria-selected") === "true";
+  const sel = document.getElementById("advSel"), st = state.snap && state.snap.student;
+  const set = (n, sub, a) => { document.getElementById("whoName").textContent = n; document.getElementById("whoSub").textContent = sub; document.getElementById("avatar").textContent = a; };
+  if (adv) set(sel && sel.value ? sel.value : "Advisor", "Academic advisor", sel && sel.value ? sel.value[0] : "A");
+  else if (st) set(`${st.first_name} ${st.last_name[0]}.`, `${st.class_level} · ${st.major}`, st.first_name[0]);
+}
 function renderAll() {
   const s = state.snap, st = s.student;
-  document.getElementById("whoName").textContent = `${st.first_name} ${st.last_name[0]}.`;
-  document.getElementById("whoSub").textContent = `${st.class_level} · ${st.major}`;
-  document.getElementById("avatar").textContent = st.first_name[0];
+  syncWho();
   document.getElementById("personaStory").textContent = s.persona_story || "";
   renderTiles(s); renderLists(s); renderSync(s); renderMail(s); renderHome(s);
 }
@@ -1274,6 +1280,7 @@ async function advInit() {
   advLoad(advisors[0].name);
 }
 async function advLoad(name) {
+  syncWho();
   const list = document.getElementById("advList");
   list.innerHTML = `<p style="color:var(--muted)">Loading…</p>`;
   const v = await advCall("caseload", name);
@@ -1348,7 +1355,7 @@ async function init() {
   tabs.forEach((t, i) => {
     t.onclick = () => { tabs.forEach(x => { x.setAttribute("aria-selected", x === t); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t; });
       document.getElementById("personaRow").hidden = document.getElementById("personaStory").hidden = ["t-adv", "t-test", "t-results"].includes(t.id);
-      document.body.classList.toggle("bare", ["t-phone", "t-mail", "t-test", "t-results"].includes(t.id)); };
+      document.body.classList.toggle("bare", ["t-phone", "t-mail", "t-test", "t-results"].includes(t.id)); syncWho(); };
     t.onkeydown = e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click(); } };
   });
   document.getElementById("t-adv").addEventListener("click", () => { if (!document.getElementById("advView").innerHTML) advInit(); });

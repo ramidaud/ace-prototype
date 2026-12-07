@@ -153,6 +153,16 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.025em;margi
 .prio .src{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px;color:var(--muted);font-size:14px}
 .prio .src button{background:none;border:0;padding:0;color:var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .prio details{font-size:12px;color:var(--dim)}
+.tagrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--text);white-space:nowrap}
+.how{margin:12px 4px 0;color:var(--muted);font-size:14px}
+.how b{color:var(--text);font-weight:600}
+.card.prio,.card.tile{transition:transform .2s,border-color .2s}
+.card.prio:hover,.card.tile:hover{transform:translateY(-2px);border-color:var(--muted)}
+.card.prio.first:hover{border-color:var(--gold)}
+.prio summary:hover,.prio .src button:hover{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.card.prio,.card.tile{transition:none}.card.prio:hover,.card.tile:hover{transform:none}}
 .prio summary{cursor:pointer}
 .skel{background:linear-gradient(90deg,#23262e,#2c3039,#23262e);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:6px;height:14px;margin:4px 0}
 @keyframes sh{to{background-position:-200% 0}}
@@ -178,8 +188,12 @@ h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.025em;margi
 .loadword{float:right;color:var(--orange);font-weight:700}
 
 .grid2eq{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.more{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
-.more summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:10px 4px;list-style:none;font-weight:700;font-size:16px}
+.more{margin-top:20px}
+.more summary{cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:14px 16px;list-style:none;font-weight:700;font-size:16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.more summary:hover{border-color:var(--muted)}
+.more summary::after{content:"Show";margin-left:auto;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--text)}
+.more[open] summary::after{content:"Hide"}
+.more[open] summary{margin-bottom:16px}
 .more summary::-webkit-details-marker{display:none}
 .more summary::before{content:"›";display:inline-block;transition:transform .15s;color:var(--muted)}
 .more[open] summary::before{transform:rotate(90deg)}
@@ -463,12 +477,13 @@ body.testing .app{grid-template-columns:1fr}
       </div>
       <div id="holdBox"></div>
       <div class="grid3" id="prios" aria-live="polite" aria-label="Today's priorities"></div>
+      <p class="how"><b>How ACE orders your day:</b> due today or overdue first, then anything blocking registration or graduation, then slipping grades, then opportunities.</p>
       <div class="grid2eq">
         <div class="card tile" id="tReg"></div>
         <div class="card tile" id="tCareer"></div>
       </div>
       <details class="more" id="more">
-        <summary><span>Details</span><span class="mono">credits · workload · coming up · support</span></summary>
+        <summary><span>More details</span><span class="mono">credits · workload · coming up · support</span></summary>
       <div class="grid2eq">
         <div class="card tile" id="tGrad"></div>
         <div class="card tile" id="tLoad"></div>
@@ -700,11 +715,12 @@ const state = { personas: [], snap: null, brief: null, engine: "" };
 
 function prioHTML(it, i, compact) {
   return `<article class="card prio ${i === 0 ? "first" : ""}">
-    <div class="tag">${String(it.rank ?? i + 1).padStart(2, "0")} / ${h(it.label)}</div>
+    <div class="tagrow"><div class="tag">${String(it.rank ?? i + 1).padStart(2, "0")} / ${h(it.label)}</div>
+      <div class="chips" aria-label="Source">${String(it.source || "").split(/\s*\+\s*|\s*,\s*|\s+and\s+/).filter(Boolean).map(x => `<span class="chip">${h(x)}</span>`).join("")}</div></div>
     <h2>${h(it.title)}</h2>
     <p>${h(it.detail)}</p>
-    <div class="src">From ${h(it.source)} · <button type="button" data-act="${h(it.action)}" data-src="${h(it.source)}">${h(it.action)} ›</button></div>
-    ${compact ? "" : `<details><summary>Why am I seeing this?</summary>ACE ranked this from your ${h(it.source)} data this morning. It links you back to the original system; ACE does not change anything there.</details>`}
+    <div class="src"><button type="button" data-act="${h(it.action)}" data-src="${h(it.source)}">${h(it.action)} ›</button></div>
+    ${compact ? "" : `<details><summary>Why is this number ${i + 1}?</summary>ACE puts work that is due today or overdue first, then anything blocking registration or graduation, then slipping grades, then opportunities. This one came from your ${h(it.source)} data this morning. ACE links you back to that system and never changes anything there.</details>`}
   </article>`;
 }
 function renderBrief(loading) {

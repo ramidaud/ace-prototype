@@ -17,7 +17,7 @@ ACE (Academic & Career Executive assistant) is a class prototype for EMAT 60010 
 1. **Dashboard**: the Slide 6 FlashLine/ACE screen, driven by the database. Includes 3 AI-ranked priorities, a graduation ring, a weekly workload chart, a registration countdown, a career milestone, a "coming up" list, degree requirement bars, and hold and instructor-alert banners.
 2. **Phone**: the same brief in a phone frame, with the 6:30 am email shown as a push notification. On a real phone the dashboard reflows to one column.
 3. **Kent email nudge**: a mock Kent Mail reminder.
-4. **How ACE handles data**: read-only sources, which fields go to the AI and which are withheld, and HECVAT / VPAT / FERPA status (from the Tom Mahan meeting).
+4. **How ACE handles data**: read-only sources, which fields go to the AI and which are withheld, and HECVAT / VPAT / FERPA status (from the Tom Mahon meeting).
 
 Use the **Demo student** picker (bottom left) to switch personas.
 

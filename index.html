@@ -189,6 +189,7 @@ nav.top .links a:hover{opacity:1}
 /* video */
 .frame{aspect-ratio:16/9;border-radius:18px;overflow:hidden;position:relative;margin-top:56px;
   background:radial-gradient(900px 500px at 70% 30%,#0d3f7c,transparent 60%),var(--ink);border:1px solid var(--rule-dark);display:grid;place-items:center}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .frame .t{position:absolute;left:8%;top:16%;font:700 clamp(28px,4.4vw,60px)/1.04 var(--font-sans)}
 .frame .t span{color:var(--kent-gold)}
 .frame img{position:absolute;right:8%;top:20%;width:17%}
@@ -230,6 +231,18 @@ nav.top .links a:hover{opacity:1}
 .counter{background:var(--navy);color:#fff;border-radius:24px;padding:44px}
 .counter .big{font:700 clamp(80px,10vw,150px)/.85 var(--font-sans);letter-spacing:-.05em;color:var(--kent-gold)}
 .counter p{color:var(--mist)}
+.meas li strong{color:var(--kent-blue)}
+.changed{margin-top:72px}
+.compare.light{margin-top:24px}
+.compare.light th{color:var(--gold-700);border-bottom:1px solid var(--rule-light)}
+.compare.light td{border-bottom:1px solid var(--rule-light);color:var(--ink)}
+.compare.light td:first-child{color:var(--slate);width:42%;font-weight:400}
+.compare.light td:nth-child(2){color:var(--ink);width:auto;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.quotes blockquote{margin:0;border-top:2px solid var(--kent-gold);padding-top:16px}
+.quotes p{margin:0;font:600 22px/1.25 var(--font-sans);color:var(--kent-blue)}
+.quotes cite{display:block;margin-top:10px;font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--gold-700)}
+@media (max-width:820px){.quotes{grid-template-columns:1fr}}
 .bar8{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:26px 0 10px}
 .bar8 i{height:10px;border-radius:3px;background:rgba(255,255,255,.12)}
 .bar8 i.on{background:var(--kent-gold)}
@@ -243,6 +256,8 @@ nav.top .links a:hover{opacity:1}
 .phase h3{margin:22px 0 6px;font-size:22px}
 .phase .when{font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--kent-gold)}
 .phase p{color:var(--mist);font-size:15px;margin:8px 0 0}
+.fromtest{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule-dark);color:var(--mist);font-size:16px;max-width:none}
+.fromtest .mono{display:block;color:var(--kent-gold);font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
 
 /* team */
 .team{grid-template-columns:repeat(4,1fr);margin-top:72px}
@@ -550,10 +565,10 @@ body.present #pprog{display:block}
   <div class="label reveal">05 · The pitch</div>
   <h2 class="h1 reveal"><span class="lt">Three minutes.</span>One student's day.</h2>
   <div class="frame reveal">
-    <!-- VIDEO SLOT: replace this block with <video controls poster="..."><source src="assets/ace-pitch.mp4" type="video/mp4"></video> -->
-    <div class="t">Five systems.<br><span>One morning brief.</span></div>
-    <img src="assets/ace-happy.gif" alt="">
-    <div class="play"><i aria-hidden="true"></i><div><b>Video premieres December 7</b><span class="src">Motion graphics · voiceover · Kent campus footage</span></div></div>
+    <video controls preload="metadata" playsinline poster="assets/ace-pitch-poster.jpg" aria-label="ACE pitch video, three minutes, with captions on screen">
+      <source src="assets/ace-pitch.mp4" type="video/mp4">
+      <a href="assets/ace-pitch.mp4">Download the ACE pitch video (MP4)</a>
+    </video>
   </div>
 </div></section>
 
@@ -607,22 +622,40 @@ body.present #pprog{display:block}
   <div class="label reveal">08 · User testing</div>
   <div class="testing">
     <div class="reveal">
-      <h2 class="h1"><span class="lt">We tested it the way</span>a pilot would.</h2>
-      <p class="lead">Each tester finds information for a student two ways: across six mock Kent portals, and with ACE. The order is randomized. Each round starts with time to look over the student's information; the timer only starts when the tester taps "Show question." Then they rate ACE's picks and fill out a short survey.</p>
+      <h2 class="h1"><span class="lt">Nine people tried it.</span>Here's what they told us.</h2>
+      <p class="lead">Students found information for a sample student two ways: across six mock Kent portals, and with ACE. Others walked through the prototype while thinking aloud, or sent written reviews. Two academic advisors reviewed the advisor view.</p>
       <ul class="meas">
-        <li><b>01</b><span>Time to find each task, from "Show question"</span></li>
-        <li><b>02</b><span>Correct answers, current way vs. ACE</span></li>
-        <li><b>03</b><span>Accuracy of ACE's top three priorities</span></li>
-        <li><b>04</b><span>Usefulness and trust ratings</span></li>
-        <li><b>05</b><span>When students want the notification</span></li>
+        <li><b>01</b><span><strong>The advisor view was the standout.</strong> Both walkthrough testers singled it out, and both advisors saw a use for it.</span></li>
+        <li><b>02</b><span><strong>The ranked list works.</strong> Students liked being told what to do first. Advisors said students who fall behind often don't know where to start.</span></li>
+        <li><b>03</b><span><strong>Holds in plain language got noticed.</strong> Testers saw the hold first, and an advisor praised that it names the fix.</span></li>
+        <li><b>04</b><span><strong>The problem is real.</strong> Two students had missed career events on Handshake because no notification reached them.</span></li>
+        <li><b>05</b><span><strong>Familiar felt easier, but ACE scored better.</strong> One tester said six tabs felt easier, then answered more questions correctly with ACE.</span></li>
       </ul>
     </div>
     <div class="counter reveal">
-      <div class="mono" style="color:var(--kent-gold)">Sessions so far</div>
-      <div class="big" id="sessions">–</div>
-      <div class="bar8" id="bar8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p>Goal: 8 testers, 2 per teammate, students and faculty. Usability tests, interviews and focus groups.</p>
-      <p class="src">Full results posted here after testing closes on Dec 1.</p>
+      <div class="mono" style="color:var(--kent-gold)">Who tested</div>
+      <div class="big">9</div>
+      <p><strong style="color:#fff">7 students and 2 academic advisors.</strong> Three of the students are current or former international students.</p>
+      <p>Timed task tests with interviews, recorded think-aloud walkthroughs, and written reviews.</p>
+      <p class="src">Testing closed Dec 1, 2026. All prototype data is synthetic.</p>
+    </div>
+  </div>
+  <div class="changed" data-break>
+    <h2 class="h2 reveal">What we changed because of it</h2>
+    <table class="compare light reveal">
+      <thead><tr><th>What we heard</th><th>What we changed in the prototype</th></tr></thead>
+      <tbody>
+        <tr><td>The dark screen is a barrier; give us a choice</td><td>A light mode toggle in the FlashLine top bar</td></tr>
+        <tr><td>How does ACE decide what comes first?</td><td>The ranking rule now sits under the three priorities, and each card explains its place</td></tr>
+        <tr><td>The list mixes sources</td><td>Every priority carries a source label: Canvas, Banner, KSU Navigate, Handshake</td></tr>
+        <tr><td>"On track" and "Talking points" mean something specific to advisors</td><td>Now "Graduation progress," "See advisor" and "Highlights," with one click to the GPS audit</td></tr>
+        <tr><td>Details are easy to miss, and everything looks the same weight</td><td>One focal priority, real action buttons, and a clear Show details control</td></tr>
+      </tbody>
+    </table>
+    <div class="quotes reveal">
+      <blockquote><p>"Oh my, that's actually really nice."</p><cite>Student, on the advisor view</cite></blockquote>
+      <blockquote><p>"ACE was perfect."</p><cite>International undergraduate</cite></blockquote>
+      <blockquote><p>"It's almost like an automated planner."</p><cite>Graduate student</cite></blockquote>
     </div>
   </div>
 </div></section>
@@ -637,6 +670,7 @@ body.present #pprog{display:block}
     <div class="phase reveal"><div class="dot">2</div><h3>Support + career</h3><span class="when">Expand</span><p>Add KSU Navigate and Handshake, KSUMobile push and email digests.</p></div>
     <div class="phase reveal"><div class="dot">3</div><h3>All eight campuses</h3><span class="when">Scale</span><p>Roll out across the Kent State system after the pilot proves out.</p></div>
   </div>
+  <p class="fromtest reveal"><span class="mono">Added from testing</span> Notification choices by source · an advisor list sorted by risk that scales past 400 advisees · amount due on holds · Kent's Chosen name rules · work schedules and campus jobs</p>
 </div></section>
 
 <!-- 10 TEAM -->
@@ -667,7 +701,7 @@ body.present #pprog{display:block}
     <a href="prototype/"><b>Working prototype</b><span class="mono">Web app</span><span class="status live">Live</span></a>
     <a href="design/"><b>Design system</b><span class="mono">Web page + Markdown</span><span class="status live">Live</span></a>
     <div class="row"><b>Final report</b><span class="mono">PDF · Word</span><span class="status">Dec 7</span></div>
-    <div class="row"><b>Pitch video</b><span class="mono">MP4 · 3 min</span><span class="status">Dec 7</span></div>
+    <a href="assets/ace-pitch.mp4"><b>Pitch video</b><span class="mono">MP4 · 3 min · 41 MB</span><span class="status live">Live</span></a>
     <div class="row"><b>Presentation deck</b><span class="mono">PDF</span><span class="status">Dec 7</span></div>
     <div class="row"><b>Tech snapshot + approval roadmap</b><span class="mono">PDF</span><span class="status">Dec 7</span></div>
   </div>
@@ -874,18 +908,6 @@ document.fonts && document.fonts.ready.then(() => presenting() && fitSlide());
   if (!reduce) new IntersectionObserver(([e], o) => { if (e.isIntersecting && !timer && step < 0) { play.click(); o.disconnect(); } }, { threshold: .35 }).observe(svg);
 })();
 
-// live testing counter (sessions only; no tester data is public)
-fetch("https://gcwuhdofhlebpgaqaran.supabase.co/rest/v1/rpc/ace_test_progress", {
-  method: "POST",
-  headers: { "Content-Type": "application/json",
-    apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdjd3VoZG9maGxlYnBnYXFhcmFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzc2OTIsImV4cCI6MjExMDYxMzY5Mn0.ne4ih6e5Ar8fyNyRaW6bQ8bedDnT5YN0rgoDh2fFKmA",
-    Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdjd3VoZG9maGxlYnBnYXFhcmFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMzc2OTIsImV4cCI6MjExMDYxMzY5Mn0.ne4ih6e5Ar8fyNyRaW6bQ8bedDnT5YN0rgoDh2fFKmA" },
-  body: "{}"
-}).then(r => r.json()).then(v => {
-  const n = v.sessions || 0;
-  document.getElementById("sessions").textContent = n;
-  document.querySelectorAll("#bar8 i").forEach((i, k) => i.classList.toggle("on", k < n));
-}).catch(() => {});
 </script>
 </body>
 </html>

@@ -232,6 +232,14 @@ nav.top .links a:hover{opacity:1}
 .counter .big{font:700 clamp(80px,10vw,150px)/.85 var(--font-sans);letter-spacing:-.05em;color:var(--kent-gold)}
 .counter p{color:var(--mist)}
 .meas li strong{color:var(--kent-blue)}
+.score{margin:22px 0 14px}
+.score .row{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px;font-size:14px;color:var(--mist)}
+.score .row span{display:flex;justify-content:space-between}
+.score .row div{height:10px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.score .row i{display:block;height:100%;background:rgba(255,255,255,.45)}
+.score .row.hi i{background:var(--kent-gold)}
+.score .row b{font:700 20px var(--font-sans);color:#fff}
+.score .row.hi b{color:var(--kent-gold)}
 .changed{margin-top:72px}
 .compare.light{margin-top:24px}
 .compare.light th{color:var(--gold-700);border-bottom:1px solid var(--rule-light)}
@@ -637,7 +645,12 @@ body.present #pprog{display:block}
       <div class="big">9</div>
       <p><strong style="color:#fff">7 students and 2 academic advisors.</strong> Three of the students are current or former international students.</p>
       <p>Timed task tests with interviews, recorded think-aloud walkthroughs, and written reviews.</p>
-      <p class="src">Testing closed Dec 1, 2026. All prototype data is synthetic.</p>
+      <div class="score" role="img" aria-label="In timed tests, 13 of 15 answers were correct with ACE and 9 of 15 across six portals">
+        <div class="row hi"><span>Correct with ACE</span><div><i style="width:87%"></i></div><b>13 of 15</b></div>
+        <div class="row"><span>Correct across six portals</span><div><i style="width:60%"></i></div><b>9 of 15</b></div>
+      </div>
+      <p>Median time to answer: <strong style="color:#fff">23 seconds with ACE</strong>, 32 across six portals.</p>
+      <p class="src">Five timed sessions, three questions each. All prototype data is synthetic.</p>
     </div>
   </div>
   <div class="changed" data-break>
